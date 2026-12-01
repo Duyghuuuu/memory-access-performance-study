@@ -80,3 +80,34 @@ The Java source code and raw experimental measurements are publicly available in
 ## Research Integrity
 
 The results are reported from the collected experimental measurements. No measurements have been intentionally excluded or modified to produce a preferred outcome.
+
+## Additional Control Experiment
+
+An additional control experiment was conducted to examine three memory access patterns:
+
+- **A – Direct Sequential Access:** `data[i]`
+- **B – Indexed Sequential Access:** `data[sequentialOrder[i]]`
+- **C – Indexed Random Access:** `data[randomOrder[i]]`
+
+The experiment used five array sizes: 64 KB, 1 MB, 4 MB, 16 MB, and 32 MB.
+
+For each access pattern, five warm-up rounds and nine timed measurements were performed per program execution. The experiment was conducted in three separate program executions. Random indices were generated and shuffled before timing.
+
+### Combined Median Results
+
+| Array Size | A: Direct | B: Indexed Sequential | C: Indexed Random | C/B Ratio |
+|---|---:|---:|---:|---:|
+| 64 KB | 0.127 | 0.545 | 0.668 | 1.23x |
+| 1 MB | 0.108 | 0.396 | 0.789 | 1.99x |
+| 4 MB | 0.477 | 1.137 | 6.453 | 5.67x |
+| 16 MB | 0.303 | 0.829 | 9.543 | 11.51x |
+| 32 MB | 0.288 | 0.842 | 9.942 | 12.32x |
+
+All execution times are expressed in ns/access.
+
+The results show that indexed random access became substantially slower than indexed sequential access as array size increased. However, the experiment did not directly measure cache misses or physical memory latency.
+
+The comparison between direct and indexed sequential access should not be interpreted as a pure measurement of index-array overhead, because the JVM may optimize the two loop structures differently.
+
+The raw measurements and source code are provided in this repository for reproducibility.
+
